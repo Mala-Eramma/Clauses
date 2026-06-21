@@ -1,0 +1,678 @@
+1. Fetch all employees who earn more than ₹40,000.
+
+  MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees;
++--------+----------+----------------+------------+----------------+-----------+
+| emp_id | emp_name | emp_department | emp_salary | emp_experience | emp_bonus |
++--------+----------+----------------+------------+----------------+-----------+
+|      1 | Raju     | Sales          |   56000.00 |              4 |      NULL |
+|      2 | Mahi     | IT             |   40000.00 |              2 |   3000.00 |
+|      3 | Shiva    | Testing        |   45000.00 |              5 |   2000.00 |
+|      4 | Veeru    | HR             |   59000.00 |              2 |      NULL |
+|      5 | Gowri    | Sales          |   30000.00 |              1 |  10000.00 |
+|      6 | Sravya   | HR             |   45000.00 |              3 |      NULL |
+|      7 | Ganesh   | Finance        |   60000.00 |              2 |   6000.00 |
+|      8 | Lalli    | Manager        |   50000.00 |              5 |      NULL |
+|      9 | Anu      | IT             |   35000.00 |              0 |   6000.00 |
+|     10 | Kiran    | Marketing      |   40000.00 |              6 |      NULL |
++--------+----------+----------------+------------+----------------+-----------+
+10 rows in set (0.0033 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees
+                                          -> where emp_salary > 40000;
++--------+----------+----------------+------------+----------------+-----------+
+| emp_id | emp_name | emp_department | emp_salary | emp_experience | emp_bonus |
++--------+----------+----------------+------------+----------------+-----------+
+|      1 | Raju     | Sales          |   56000.00 |              4 |      NULL |
+|      3 | Shiva    | Testing        |   45000.00 |              5 |   2000.00 |
+|      4 | Veeru    | HR             |   59000.00 |              2 |      NULL |
+|      6 | Sravya   | HR             |   45000.00 |              3 |      NULL |
+|      7 | Ganesh   | Finance        |   60000.00 |              2 |   6000.00 |
+|      8 | Lalli    | Manager        |   50000.00 |              5 |      NULL |
++--------+----------+----------------+------------+----------------+-----------+
+
+
+2. Get all employees whose names start with the letter 'A'.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees
+                                          -> where emp_name like 'A%';
++--------+----------+----------------+------------+----------------+-----------+
+| emp_id | emp_name | emp_department | emp_salary | emp_experience | emp_bonus |
++--------+----------+----------------+------------+----------------+-----------+
+|      9 | Anu      | IT             |   35000.00 |              0 |   6000.00 |
++--------+----------+----------------+------------+----------------+-----------+
+
+
+3. Retrieve all employees where the department is either 'HR' or 'Finance'.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees where emp_department = 'HR' or emp_department='Finance';
++--------+----------+----------------+------------+----------------+-----------+
+| emp_id | emp_name | emp_department | emp_salary | emp_experience | emp_bonus |
++--------+----------+----------------+------------+----------------+-----------+
+|      4 | Veeru    | HR             |   59000.00 |              2 |      NULL |
+|      6 | Sravya   | HR             |   45000.00 |              3 |      NULL |
+|      7 | Ganesh   | Finance        |   60000.00 |              2 |   6000.00 |
++--------+----------+----------------+------------+----------------+-----------+
+
+
+4. Find all employees where the manager field has no value (is NULL).
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee;
++--------+----------+---------+----------------+------------+---------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary | job_role      |
++--------+----------+---------+----------------+------------+---------------+
+|      1 | Rani     |      24 | IT             |   40000.00 | Frontend_D    |
+|      2 | Balu     |      51 | Manager        |   30000.00 | Null          |
+|      3 | Ashwin   |      35 | Finance        |   35000.00 | Collector     |
+|      4 | Praveen  |      22 | IT             |   30000.00 | NULL          |
+|      5 | shivani  |      33 | Testing        |   45000.00 | Debbuging     |
+|      6 | Ayesha   |      20 | Engineering    |   35000.00 | Backend       |
+|      7 | Kumar    |      34 | Banking        |      52.00 | Cashier       |
+|      8 | Vinay    |      30 | Manager        |   25000.00 | Floor         |
+|      9 | Shanthi  |      20 | Engineering    |   45000.00 | Civil         |
+|     10 | Chanti   |      30 | Finance        |   30000.00 | Risk Analysis |
++--------+----------+---------+----------------+------------+---------------
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee where emp_department='manager' and  job_role='null';
++--------+----------+---------+----------------+------------+----------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary | job_role |
++--------+----------+---------+----------------+------------+----------+
+|      2 | Balu     |      51 | Manager        |   30000.00 | Null     |
++--------+----------+---------+----------------+------------+----------+
+
+
+5. Count the number of employees in each department, but only include
+employees earning more than ₹30,000.
+
+ 
+ MySQL  localhost:33060+ ssl  my_data  SQL > select emp_department,emp_salary from employee where emp_salary > 30000 group by emp_department,emp_salary;
+
++----------------+------------+
+| emp_department | emp_salary |
++----------------+------------+
+| IT             |   40000.00 |
+| Finance        |   35000.00 |
+| Testing        |   45000.00 |
++----------------+------------+
+3 rows in set (0.0020 sec)
+ 
+
+6. Find the average salary for each job_role in the 'IT' department.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select job_role,avg(emp_salary) from employee
+                                          -> where emp_department = 'IT'
+                                          -> group by emp_department,job_role;
++------------+-----------------+
+| job_role   | avg(emp_salary) |
++------------+-----------------+
+| Frontend_D |    40000.000000 |
+| NULL       |    30000.000000 |
++------------+-----------------+
+
+
+7. Show the total salary paid per department and per job_role for
+employees aged under 35.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee
+                                          -> ;
++--------+----------+---------+----------------+------------+------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary | job_role   |
++--------+----------+---------+----------------+------------+------------+
+|      1 | Rani     |      24 | IT             |   40000.00 | Frontend_D |
+|      2 | Balu     |      51 | Manager        |   30000.00 | Manager    |
+|      3 | Ashwin   |      35 | Finance        |   35000.00 | Collector  |
+|      4 | Praveen  |      22 | IT             |   30000.00 | NULL       |
+|      5 | shivani  |      33 | Testing        |   45000.00 | Debbuging  |
++--------+----------+---------+----------------+------------+------------+
+
+ 
+ MySQL  localhost:33060+ ssl  my_data  SQL > select job_role,sum(emp_salary) from employee
+                                          -> where emp_age < 35
+                                          -> group by emp_department,job_role;
++------------+-----------------+
+| job_role   | sum(emp_salary) |
++------------+-----------------+
+| Frontend_D |        40000.00 |
+| NULL       |        30000.00 |
+| Debbuging  |        45000.00 |
++------------+-----------------+
+
+8. Find the total salary paid to employees in each department.
+
+ 
+ MySQL  localhost:33060+ ssl  my_data  SQL > select emp_department,sum(emp_salary) from employee
+                                          -> group by emp_department,emp_salary;
++----------------+-----------------+
+| emp_department | sum(emp_salary) |
++----------------+-----------------+
+| IT             |        40000.00 |
+| Manager        |        30000.00 |
+| Finance        |        35000.00 |
+| IT             |        30000.00 |
+| Testing        |        45000.00 |
++----------------+-----------------+
+
+
+9. Count the total number of employees in each department.
+
+
+
+  MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees;
++--------+----------+----------------+------------+----------------+-----------+
+| emp_id | emp_name | emp_department | emp_salary | emp_experience | emp_bonus |
++--------+----------+----------------+------------+----------------+-----------+
+|      1 | Raju     | Sales          |   56000.00 |              4 |      NULL |
+|      2 | Mahi     | IT             |   40000.00 |              2 |   3000.00 |
+|      3 | Shiva    | Testing        |   45000.00 |              5 |   2000.00 |
+|      4 | Veeru    | HR             |   59000.00 |              2 |      NULL |
+|      5 | Gowri    | Sales          |   30000.00 |              1 |  10000.00 |
+|      6 | Sravya   | HR             |   45000.00 |              3 |      NULL |
+|      7 | Ganesh   | Finance        |   60000.00 |              2 |   6000.00 |
+|      8 | Lalli    | Manager        |   50000.00 |              5 |      NULL |
+|      9 | Anu      | IT             |   35000.00 |              0 |   6000.00 |
+|     10 | Kiran    | Marketing      |   40000.00 |              6 |      NULL |
++--------+----------+----------------+------------+----------------+-----------+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select emp_department,count(*) from employees
+                                          -> group by emp_department;
++----------------+----------+
+| emp_department | count(*) |
++----------------+----------+
+| Sales          |        2 |
+| IT             |        2 |
+| Testing        |        1 |
+| HR             |        2 |
+| Finance        |        1 |
+| Manager        |        1 |
+| Marketing      |        1 |
++----------------+----------+
+
+
+10. Find the average salary of employees in each department.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select emp_department,avg(emp_salary) from employees group by emp_department;
++----------------+-----------------+
+| emp_department | avg(emp_salary) |
++----------------+-----------------+
+| Sales          |    43000.000000 |
+| IT             |    37500.000000 |
+| Testing        |    45000.000000 |
+| HR             |    52000.000000 |
+| Finance        |    60000.000000 |
+| Manager        |    50000.000000 |
+| Marketing      |    40000.000000 |
++----------------+-----------------+
+
+
+11. Show the count of employees for each department and job_role
+combination.
+
+  
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee;
++--------+----------+---------+----------------+------------+------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary | job_role   |
++--------+----------+---------+----------------+------------+------------+
+|      1 | Rani     |      24 | IT             |   40000.00 | Frontend_D |
+|      2 | Balu     |      51 | Manager        |   30000.00 | Manager    |
+|      3 | Ashwin   |      35 | Finance        |   35000.00 | Collector  |
+|      4 | Praveen  |      22 | IT             |   30000.00 | NULL       |
+|      5 | shivani  |      33 | Testing        |   45000.00 | Debbuging  |
++--------+----------+---------+----------------+------------+------------+
+5 rows in set (0.0023 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select emp_department,job_role,count(*) from employee group by emp_department,job_role;
++----------------+------------+----------+
+| emp_department | job_role   | count(*) |
++----------------+------------+----------+
+| IT             | Frontend_D |        1 |
+| Manager        | Manager    |        1 |
+| Finance        | Collector  |        1 |
+| IT             | NULL       |        1 |
+| Testing        | Debbuging  |        1 |
++----------------+------------+----------+
+
+
+12. You have a table called orders with columns customer_id and amount. Write a query
+to find all customers who have placed more than 3 orders.
+  
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from orders;
++--------+-------------+-----------+--------+--------+
+| ord_id | customer_id | ord_date  | amount | orders |
++--------+-------------+-----------+--------+--------+
+|      1 |         101 | 2026/5/14 |    250 |      2 |
+|      2 |         102 | 2026/5/15 |    340 |      5 |
+|      3 |         103 | 2026/5/15 |    500 |      1 |
+|      4 |         104 | 2026/5/16 |    350 |      2 |
+|      5 |         105 | 2026/5/17 |    300 |      6 |
+|      6 |         106 | 2026/5/17 |    500 |      8 |
+|      7 |         107 | 2026/5/18 |    670 |      1 |
+|      8 |         108 | 2026/5/20 |    700 |      3 |
+|      9 |         109 | 2026/5/21 |    200 |      4 |
+|     10 |        1010 | 2026/5/21 |    320 |   NULL |
+|     11 |         201 | 2026/5/23 |    560 |      3 |
+|     12 |         202 | 2026/5/22 |    300 |      9 |
+|     13 |         203 | 2026/5/24 |    400 |      5 |
+|     14 |         204 | 2026/5/26 |    450 |      5 |
+|     15 |         205 | 2026/5/27 |    900 |      2 |
++--------+-------------+-----------+--------+--------+
+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select customer_id,orders,sum(orders) from orders where orders > 3 group by customer_id,orders;
++-------------+--------+-------------+
+| customer_id | orders | sum(orders) |
++-------------+--------+-------------+
+|         102 |      5 |           5 |
+|         105 |      6 |           6 |
+|         106 |      8 |           8 |
+|         109 |      4 |           4 |
+|         202 |      9 |           9 |
+|         203 |      5 |           5 |
+|         204 |      5 |           5 |
++-------------+--------+-------------+
+
+
+
+13. From a products table (columns: category, price), write a query to list only those
+categories where the total price of all products exceeds 50,000.
+  
+ 
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from products;
++-------+-------------+----------+-------------+----------------+
+| pr_id | pr_name     | pr_price | pr_category | pr_discount_15 |
++-------+-------------+----------+-------------+----------------+
+|     1 | charger     |   500.00 | Electronics |             75 |
+|     2 | Keyboard    |  1500.00 | Software    |            225 |
+|     3 | Battery     |  2000.00 | Hardware    |            300 |
+|     4 | Table       |  1000.00 | Wood        |            150 |
+|     5 | Tab         |  1200.00 | Electronics |            180 |
+|     6 | Pen         |   100.00 | Wood        |             15 |
+|     7 | Laptop      | 70000.00 | Electronics |          10500 |
+|     8 | Cot         | 50000.00 | Wood        |           7500 |
+|     9 | Motherboard | 15000.00 | Hardware    |           2250 |
+|    10 | CPU         | 25000.00 | Software    |           3750 |
++-------+-------------+----------+-------------+----------------+
+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select pr_category,pr_price,sum(pr_price) from products where pr_price > 30000 group by pr_category,pr_price;
++-------------+----------+---------------+
+| pr_category | pr_price | sum(pr_price) |
++-------------+----------+---------------+
+| Electronics | 70000.00 |      70000.00 |
+| Wood        | 50000.00 |      50000.00 |
++-------------+----------+---------------+
+
+
+14. From a sales table (columns: salesperson_id, product_id, quantity, sale_date), write a
+query to find salespersons who have sold at least 3 distinct products AND whose total
+quantity sold is above 100.
+
+  
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from sales;
++----------------+------------+----------+-----------+
+| salesperson_id | product_id | quantity | sale_date |
++----------------+------------+----------+-----------+
+|              1 |       1001 |       30 | 2026/5/12 |
+|              1 |       1002 |       50 | 2026/5/13 |
+|              1 |       1003 |       40 | 2026/5/13 |
+|              2 |       1001 |       40 | 2026/5/14 |
+|              2 |       1002 |       30 | 2026/5/15 |
+|              2 |       1003 |       20 | 2026/5/16 |
+|              2 |       1004 |       20 | 2026/5/16 |
+|              3 |       1001 |       20 | 2026/5/16 |
+|              3 |       1002 |       50 | 2026/5/13 |
+|              3 |       1003 |       60 | 2026/5/17 |
+|              4 |       1001 |       60 | 2026/5/15 |
+|              4 |       1002 |       60 | 2026/5/14 |
++----------------+------------+----------+-----------+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select salesperson_id,sum(quantity) as total_quantity from sales group by salesperson_id having sum(quantity) > 100;
++----------------+----------------+
+| salesperson_id | total_quantity |
++----------------+----------------+
+|              1 |            120 |
+|              2 |            110 |
+|              3 |            130 |
+|              4 |            120 |
++----------------+----------------+
+
+
+15. From an employees table (columns: name, salary), write a query to display all
+employees sorted by salary from highest to lowest.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees;
++--------+----------+----------------+------------+----------------+-----------+
+| emp_id | emp_name | emp_department | emp_salary | emp_experience | emp_bonus |
++--------+----------+----------------+------------+----------------+-----------+
+|      1 | Raju     | Sales          |   56000.00 |              4 |      NULL |
+|      2 | Mahi     | IT             |   40000.00 |              2 |   3000.00 |
+|      3 | Shiva    | Testing        |   45000.00 |              5 |   2000.00 |
+|      4 | Veeru    | HR             |   59000.00 |              2 |      NULL |
+|      5 | Gowri    | Sales          |   30000.00 |              1 |  10000.00 |
+|      6 | Sravya   | HR             |   45000.00 |              3 |      NULL |
+|      7 | Ganesh   | Finance        |   60000.00 |              2 |   6000.00 |
+|      8 | Lalli    | Manager        |   50000.00 |              5 |      NULL |
+|      9 | Anu      | IT             |   35000.00 |              0 |   6000.00 |
+|     10 | Kiran    | Marketing      |   40000.00 |              6 |      NULL |
++--------+----------+----------------+------------+----------------+-----------+
+10 rows in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees
+                                          -> order by emp_salary desc;
++--------+----------+----------------+------------+----------------+-----------+
+| emp_id | emp_name | emp_department | emp_salary | emp_experience | emp_bonus |
++--------+----------+----------------+------------+----------------+-----------+
+|      7 | Ganesh   | Finance        |   60000.00 |              2 |   6000.00 |
+|      4 | Veeru    | HR             |   59000.00 |              2 |      NULL |
+|      1 | Raju     | Sales          |   56000.00 |              4 |      NULL |
+|      8 | Lalli    | Manager        |   50000.00 |              5 |      NULL |
+|      3 | Shiva    | Testing        |   45000.00 |              5 |   2000.00 |
+|      6 | Sravya   | HR             |   45000.00 |              3 |      NULL |
+|      2 | Mahi     | IT             |   40000.00 |              2 |   3000.00 |
+|     10 | Kiran    | Marketing      |   40000.00 |              6 |      NULL |
+|      9 | Anu      | IT             |   35000.00 |              0 |   6000.00 |
+|      5 | Gowri    | Sales          |   30000.00 |              1 |  10000.00 |
++--------+----------+----------------+------------+----------------+-----------+
+  
+
+16. From a products table (columns: product_name, price), write a query that shows each
+product's name and its price after a 15% discount, sorted by the discounted price in
+ascending order. Use a column alias.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from products;
++-------+-------------+----------+-------------+----------------+
+| pr_id | pr_name     | pr_price | pr_category | pr_discount_15 |
++-------+-------------+----------+-------------+----------------+
+|     1 | charger     |   500.00 | Electronics |             75 |
+|     2 | Keyboard    |  1500.00 | Software    |            225 |
+|     3 | Battery     |  2000.00 | Hardware    |            300 |
+|     4 | Table       |  1000.00 | Wood        |            150 |
+|     5 | Tab         |  1200.00 | Electronics |            180 |
+|     6 | Pen         |   100.00 | Wood        |             15 |
+|     7 | Laptop      | 70000.00 | Electronics |          10500 |
+|     8 | Cot         | 50000.00 | Wood        |           7500 |
+|     9 | Motherboard | 15000.00 | Hardware    |           2250 |
+|    10 | CPU         | 25000.00 | Software    |           3750 |
++-------+-------------+----------+-------------+----------------+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select  pr_name,pr_price,pr_discount_15 from products
+                                          -> order by pr_discount_15;
++-------------+----------+----------------+
+| pr_name     | pr_price | pr_discount_15 |
++-------------+----------+----------------+
+| Pen         |   100.00 |             15 |
+| charger     |   500.00 |             75 |
+| Table       |  1000.00 |            150 |
+| Tab         |  1200.00 |            180 |
+| Keyboard    |  1500.00 |            225 |
+| Battery     |  2000.00 |            300 |
+| Motherboard | 15000.00 |           2250 |
+| CPU         | 25000.00 |           3750 |
+| Cot         | 50000.00 |           7500 |
+| Laptop      | 70000.00 |          10500 |
++-------------+----------+----------------+
+
+
+17. From a students table (columns: name, grade, score), write a query to sort students
+first by grade ascending, then by score descending within each grade. Also explain
+what happens to any NULL scores in ascending vs descending sort.
+
+  
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from students
+                                          -> ;
++--------+----------+-----------+---------+------------+-----------+
+| stu_id | stu_name | stu_marks | stu_age | stu_city   | stu_grade |
++--------+----------+-----------+---------+------------+-----------+
+|      1 | Ravi     |        98 |      26 | Hyderabad  | A         |
+|      2 | Adhi     |        76 |      25 | Chennai    | B         |
+|      3 | Kiran    |        93 |      54 | Bangloore  | A         |
+|      4 | Sailu    |        85 |      37 | Vijayawada | A         |
+|      5 | Balu     |        69 |      40 | Mumbai     | C         |
+|      6 | Rakesh   |        74 |      22 | Delhi      | B         |
+|      7 | Priya    |        64 |      55 | Vizag      | NULL      |
++--------+----------+-----------+---------+------------+-----------+
+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from students
+                                          -> order by stu_grade asc;
++--------+----------+-----------+---------+------------+-----------+
+| stu_id | stu_name | stu_marks | stu_age | stu_city   | stu_grade |
++--------+----------+-----------+---------+------------+-----------+
+|      7 | Priya    |        64 |      55 | Vizag      | NULL      |
+|      1 | Ravi     |        98 |      26 | Hyderabad  | A         |
+|      3 | Kiran    |        93 |      54 | Bangloore  | A         |
+|      4 | Sailu    |        85 |      37 | Vijayawada | A         |
+|      2 | Adhi     |        76 |      25 | Chennai    | B         |
+|      6 | Rakesh   |        74 |      22 | Delhi      | B         |
+|      5 | Balu     |        69 |      40 | Mumbai     | C         |
++--------+----------+-----------+---------+------------+-----------+
+7 rows in set (0.0477 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from students order by stu_grade desc;
++--------+----------+-----------+---------+------------+-----------+
+| stu_id | stu_name | stu_marks | stu_age | stu_city   | stu_grade |
++--------+----------+-----------+---------+------------+-----------+
+|      5 | Balu     |        69 |      40 | Mumbai     | C         |
+|      2 | Adhi     |        76 |      25 | Chennai    | B         |
+|      6 | Rakesh   |        74 |      22 | Delhi      | B         |
+|      1 | Ravi     |        98 |      26 | Hyderabad  | A         |
+|      3 | Kiran    |        93 |      54 | Bangloore  | A         |
+|      4 | Sailu    |        85 |      37 | Vijayawada | A         |
+|      7 | Priya    |        64 |      55 | Vizag      | NULL      |
++--------+----------+-----------+---------+------------+-----------+
+
+
+18. From a customers table, write a query to fetch only the first 5 records.
+
+ 
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from customers;
++---------+---------------+-------------+----------+
+| cust_id | cust_address  | cust_mobile | cust_age |
++---------+---------------+-------------+----------+
+|       1 | Hyderabad     |     1235678 |       20 |
+|       2 | Bangloore     |      987654 |       27 |
+|       3 | Mumbai        |      987654 |       25 |
+|       4 | Chennai       |     3456789 |       36 |
+|       5 | Delhi         |    23456789 |       35 |
+|       6 | Hyderabad     |    23456789 |       30 |
+|       7 | Thirupathi    |   123456789 |       45 |
+|       8 | Chennai       |     4567890 |       29 |
+|       9 | Pune          |    12345678 |       26 |
+|      10 | Vijayanagaram |     2345678 |       39 |
++---------+---------------+-------------+----------+
+10 rows in set (0.0027 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from customers
+                                          -> limit 5;
++---------+--------------+-------------+----------+
+| cust_id | cust_address | cust_mobile | cust_age |
++---------+--------------+-------------+----------+
+|       1 | Hyderabad    |     1235678 |       20 |
+|       2 | Bangloore    |      987654 |       27 |
+|       3 | Mumbai       |      987654 |       25 |
+|       4 | Chennai      |     3456789 |       36 |
+|       5 | Delhi        |    23456789 |       35 |
++---------+--------------+-------------+----------+
+
+
+19. From a products table (columns: product_name, price), write a query to find the top 3
+most expensive products.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from products;
++-------+-------------+----------+-------------+----------------+
+| pr_id | pr_name     | pr_price | pr_category | pr_discount_15 |
++-------+-------------+----------+-------------+----------------+
+|     1 | charger     |   500.00 | Electronics |             75 |
+|     2 | Keyboard    |  1500.00 | Software    |            225 |
+|     3 | Battery     |  2000.00 | Hardware    |            300 |
+|     4 | Table       |  1000.00 | Wood        |            150 |
+|     5 | Tab         |  1200.00 | Electronics |            180 |
+|     6 | Pen         |   100.00 | Wood        |             15 |
+|     7 | Laptop      | 70000.00 | Electronics |          10500 |
+|     8 | Cot         | 50000.00 | Wood        |           7500 |
+|     9 | Motherboard | 15000.00 | Hardware    |           2250 |
+|    10 | CPU         | 25000.00 | Software    |           3750 |
++-------+-------------+----------+-------------+----------------+
+10 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select pr_name,pr_price from products
+                                          -> order by pr_price desc;
++-------------+----------+
+| pr_name     | pr_price |
++-------------+----------+
+| Laptop      | 70000.00 |
+| Cot         | 50000.00 |
+| CPU         | 25000.00 |
+| Motherboard | 15000.00 |
+| Battery     |  2000.00 |
+| Keyboard    |  1500.00 |
+| Tab         |  1200.00 |
+| Table       |  1000.00 |
+| charger     |   500.00 |
+| Pen         |   100.00 |
++-------------+----------+
+  
+
+20. From an employees table (columns: name, department, salary), write a query to find
+the 3 highest-paid employees in the 'Engineering' department only.
+
+ 
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee;
++--------+----------+---------+----------------+------------+---------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary | job_role      |
++--------+----------+---------+----------------+------------+---------------+
+|      1 | Rani     |      24 | IT             |   40000.00 | Frontend_D    |
+|      2 | Balu     |      51 | Manager        |   30000.00 | Manager       |
+|      3 | Ashwin   |      35 | Finance        |   35000.00 | Collector     |
+|      4 | Praveen  |      22 | IT             |   30000.00 | NULL          |
+|      5 | shivani  |      33 | Testing        |   45000.00 | Debbuging     |
+|      6 | Ayesha   |      20 | Engineering    |   35000.00 | Backend       |
+|      7 | Kumar    |      34 | Banking        |      52.00 | Cashier       |
+|      8 | Vinay    |      30 | Manager        |   25000.00 | Floor         |
+|      9 | Shanthi  |      20 | Engineering    |   45000.00 | Civil         |
+|     10 | Chanti   |      30 | Finance        |   30000.00 | Risk Analysis |
++--------+----------+---------+----------------+------------+---------------+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select emp_department,emp_salary from employee where emp_department = 'Engineering' order by emp_salary desc;
++----------------+------------+
+| emp_department | emp_salary |
++----------------+------------+
+| Engineering    |   45000.00 |
+| Engineering    |   35000.00 |
++----------------+------------+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select emp_department,emp_salary from employee where emp_department = 'Engineering' > 3 order by emp_salary desc;
+
+Empty set (0.0014 sec)
+
+
+
+21. From a students table, write a query to skip the first 5 rows and return the next 5
+rows.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from students;
++--------+----------+-----------+---------+------------+-----------+
+| stu_id | stu_name | stu_marks | stu_age | stu_city   | stu_grade |
++--------+----------+-----------+---------+------------+-----------+
+|      1 | Ravi     |        98 |      26 | Hyderabad  | A         |
+|      2 | Adhi     |        76 |      25 | Chennai    | B         |
+|      3 | Kiran    |        93 |      54 | Bangloore  | A         |
+|      4 | Sailu    |        85 |      37 | Vijayawada | A         |
+|      5 | Balu     |        69 |      40 | Mumbai     | C         |
+|      6 | Rakesh   |        74 |      22 | Delhi      | B         |
+|      7 | Priya    |        64 |      55 | Vizag      | NULL      |
++--------+----------+-----------+---------+------------+-----------+
+7 rows in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from students
+                                          -> limit 5 offset 5;
++--------+----------+-----------+---------+----------+-----------+
+| stu_id | stu_name | stu_marks | stu_age | stu_city | stu_grade |
++--------+----------+-----------+---------+----------+-----------+
+|      6 | Rakesh   |        74 |      22 | Delhi    | B         |
+|      7 | Priya    |        64 |      55 | Vizag    | NULL      |
++--------+----------+-----------+---------+----------+-----------+
+
+
+22. You are building a product listing page that shows 8 products per page. Write the
+query for page 4.
+
+
+ 
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from products;
++-------+-------------+----------+-------------+----------------+
+| pr_id | pr_name     | pr_price | pr_category | pr_discount_15 |
++-------+-------------+----------+-------------+----------------+
+|     1 | charger     |   500.00 | Electronics |             75 |
+|     2 | Keyboard    |  1500.00 | Software    |            225 |
+|     3 | Battery     |  2000.00 | Hardware    |            300 |
+|     4 | Table       |  1000.00 | Wood        |            150 |
+|     5 | Tab         |  1200.00 | Electronics |            180 |
+|     6 | Pen         |   100.00 | Wood        |             15 |
+|     7 | Laptop      | 70000.00 | Electronics |          10500 |
+|     8 | Cot         | 50000.00 | Wood        |           7500 |
+|     9 | Motherboard | 15000.00 | Hardware    |           2250 |
+|    10 | CPU         | 25000.00 | Software    |           3750 |
++-------+-------------+----------+-------------+----------------+
+ 
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from products  limit 8 offset 24;
+
+Empty set (0.0018 sec)
+
+
+
+23. From an orders table (columns: order_id, customer_id, order_date, amount), write a
+complete paginated query that shows the 3rd page of results (10 items per page),
+sorted by order_date descending. Also write the formula you used to calculate the
+offset.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from orders;
++--------+-------------+-----------+--------+--------+
+| ord_id | customer_id | ord_date  | amount | orders |
++--------+-------------+-----------+--------+--------+
+|      1 |         101 | 2026/5/14 |    250 |      2 |
+|      2 |         102 | 2026/5/15 |    340 |      5 |
+|      3 |         103 | 2026/5/15 |    500 |      1 |
+|      4 |         104 | 2026/5/16 |    350 |      2 |
+|      5 |         105 | 2026/5/17 |    300 |      6 |
+|      6 |         106 | 2026/5/17 |    500 |      8 |
+|      7 |         107 | 2026/5/18 |    670 |      1 |
+|      8 |         108 | 2026/5/20 |    700 |      3 |
+|      9 |         109 | 2026/5/21 |    200 |      4 |
+|     10 |        1010 | 2026/5/21 |    320 |   NULL |
+|     11 |         201 | 2026/5/23 |    560 |      3 |
+|     12 |         202 | 2026/5/22 |    300 |      9 |
+|     13 |         203 | 2026/5/24 |    400 |      5 |
+|     14 |         204 | 2026/5/26 |    450 |      5 |
+|     15 |         205 | 2026/5/27 |    900 |      2 |
++--------+-------------+-----------+--------+--------+
+
+  
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from orders
+                                          -> order by ord_date desc
+                                          -> limit 10 offset 30;
+Empty set (0.0021 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL >
+
+  
+
+
+
+
+
+
+
